@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eleição do Comité Sindical de Chimoio – EDM</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── EDM BRAND TOKENS ─────────────────────────────────────── */
+  :root {
+    --edm-blue:        #003882;
+    --edm-blue-dark:   #002560;
+    --edm-blue-mid:    #004aad;
+    --edm-blue-light:  #e6eef8;
+    --edm-yellow:      #f5a800;
+    --edm-yellow-dark: #c98900;
+    --edm-yellow-light:#fff8e6;
+    --edm-white:       #ffffff;
+    --edm-bg:          #f2f5f9;
+    --edm-gray:        #6b7280;
+    --edm-gray-light:  #e5e7eb;
+    --edm-text:        #1a2340;
+    --edm-success:     #16a34a;
+    --edm-error:       #dc2626;
+    --radius:   10px;
+    --radius-lg: 16px;
+    --shadow:   0 2px 12px rgba(0,56,130,0.10);
+    --shadow-lg:0 6px 32px rgba(0,56,130,0.16);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--edm-bg);
+    color: var(--edm-text);
+    min-height: 100vh;
+  }
+
+  /* TOP BAR */
+  .topbar {
+    background: var(--edm-blue-dark);
+    padding: 6px 32px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+  }
+  .topbar span { font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 0.4px; }
+  .topbar a    { font-size: 11px; color: var(--edm-yellow); text-decoration: none; font-weight: 600; }
+
+  /* HEADER */
+  .site-header {
+    background: var(--edm-blue);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 72px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.20);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .edm-logo-img { height: 48px; width: auto; filter: brightness(0) invert(1); }
+  .logo-divider { width: 1px; height: 36px; background: rgba(255,255,255,0.22); }
+  .logo-text { display: flex; flex-direction: column; }
+  .logo-text-main { font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 14px; color: #fff; letter-spacing: 0.5px; }
+  .logo-text-sub  { font-size: 10px; color: rgba(255,255,255,0.55); letter-spacing: 1.5px; text-transform: uppercase; margin-top: 2px; }
+  .header-badge {
+    background: var(--edm-yellow); color: var(--edm-blue-dark);
+    font-family: 'Montserrat',sans-serif; font-weight: 700; font-size: 11px;
+    padding: 6px 14px; border-radius: 4px; letter-spacing: 0.8px; text-transform: uppercase;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--edm-blue) 0%, var(--edm-blue-mid) 60%, #005cbf 100%);
+    padding: 40px 32px 36px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(circle at 15% 50%, rgba(245,168,0,0.09) 0%, transparent 55%),
+                radial-gradient(circle at 85% 20%, rgba(255,255,255,0.05) 0%, transparent 40%);
+  }
+  .hero::after {
+    content:''; position:absolute; top:0; right:0; width:180px; height:100%;
+    background: repeating-linear-gradient(-45deg, transparent, transparent 8px, rgba(255,255,255,0.025) 8px, rgba(255,255,255,0.025) 10px);
+    pointer-events:none;
+  }
+  .hero-eyebrow { font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:2.5px; text-transform:uppercase; color:var(--edm-yellow); margin-bottom:10px; position:relative; }
+  .hero-title   { font-family:'Montserrat',sans-serif; font-size:26px; font-weight:800; color:#fff; line-height:1.25; margin-bottom:8px; position:relative; }
+  .hero-sub     { font-size:14px; color:rgba(255,255,255,0.68); position:relative; }
+  .hero-bar     { width:48px; height:4px; background:var(--edm-yellow); border-radius:2px; margin:14px auto 0; }
+
+  /* STEPS */
+  .steps-wrapper {
+    background: var(--edm-white);
+    border-bottom: 1px solid var(--edm-gray-light);
+    padding: 16px 32px;
+    display: flex; justify-content: center;
+  }
+  .steps-bar { display:flex; align-items:center; }
+  .step-item { display:flex; flex-direction:column; align-items:center; gap:6px; }
+  .step-circle {
+    width:32px; height:32px; border-radius:50%;
+    border:2px solid var(--edm-gray-light); background:var(--edm-white);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; color:var(--edm-gray);
+    transition:all 0.3s;
+  }
+  .step-circle.active { border-color:var(--edm-blue); background:var(--edm-blue); color:#fff; box-shadow:0 0 0 4px var(--edm-blue-light); }
+  .step-circle.done   { border-color:var(--edm-success); background:var(--edm-success); color:#fff; }
+  .step-label { font-size:10px; font-family:'Montserrat',sans-serif; font-weight:600; color:var(--edm-gray); text-align:center; max-width:68px; line-height:1.3; }
+  .step-label.active { color:var(--edm-blue); }
+  .step-line { width:56px; height:2px; background:var(--edm-gray-light); margin-bottom:22px; transition:background 0.3s; }
+  .step-line.done { background:var(--edm-success); }
+
+  /* MAIN */
+  .main { max-width:720px; margin:0 auto; padding:32px 16px 64px; }
+
+  /* CARD */
+  .card { background:var(--edm-white); border-radius:var(--radius-lg); box-shadow:var(--shadow); overflow:hidden; margin-bottom:16px; animation:fadeUp 0.35s ease; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  .card-header { background:var(--edm-blue-light); border-left:4px solid var(--edm-blue); padding:16px 24px; }
+  .card-title  { font-family:'Montserrat',sans-serif; font-size:16px; font-weight:700; color:var(--edm-blue); }
+  .card-desc   { font-size:13px; color:var(--edm-gray); margin-top:4px; line-height:1.5; }
+  .card-body   { padding:24px; }
+
+  /* ALERTS */
+  .alert { display:flex; align-items:flex-start; gap:10px; padding:12px 16px; border-radius:var(--radius); font-size:13px; line-height:1.5; margin-bottom:16px; }
+  .alert-icon { font-size:16px; flex-shrink:0; margin-top:1px; }
+  .alert-info    { background:var(--edm-blue-light);   border-left:3px solid var(--edm-blue);    color:var(--edm-blue-dark); }
+  .alert-warning { background:var(--edm-yellow-light); border-left:3px solid var(--edm-yellow);  color:#7a4f00; }
+  .alert-error   { background:#fef2f2;                 border-left:3px solid var(--edm-error);   color:#991b1b; }
+  .alert-success { background:#f0fdf4;                 border-left:3px solid var(--edm-success); color:#14532d; }
+  .hidden { display:none !important; }
+
+  /* FIELDS */
+  .field-group { margin-bottom:20px; }
+  .field-label { display:block; font-family:'Montserrat',sans-serif; font-size:12px; font-weight:700; color:var(--edm-text); letter-spacing:0.5px; text-transform:uppercase; margin-bottom:8px; }
+  .field-input { width:100%; padding:12px 16px; border:1.5px solid var(--edm-gray-light); border-radius:var(--radius); font-size:14px; font-family:'Open Sans',sans-serif; color:var(--edm-text); background:var(--edm-bg); transition:border-color 0.2s,box-shadow 0.2s; }
+  .field-input:focus { outline:none; border-color:var(--edm-blue); background:#fff; box-shadow:0 0 0 3px var(--edm-blue-light); }
+  .field-hint { font-size:12px; color:var(--edm-gray); margin-top:6px; }
+
+  /* OTP */
+  .otp-container { display:flex; gap:10px; justify-content:center; margin:20px 0; }
+  .otp-digit { width:50px; height:58px; border:1.5px solid var(--edm-gray-light); border-radius:var(--radius); text-align:center; font-size:24px; font-family:'Montserrat',sans-serif; font-weight:700; color:var(--edm-blue); background:var(--edm-bg); transition:all 0.2s; }
+  .otp-digit:focus { outline:none; border-color:var(--edm-blue); background:#fff; box-shadow:0 0 0 3px var(--edm-blue-light); }
+  .otp-timer { text-align:center; font-size:13px; color:var(--edm-gray); margin-top:10px; margin-bottom:16px; }
+  .otp-timer strong { color:var(--edm-blue); }
+  .resend-link { color:var(--edm-blue); cursor:pointer; font-weight:600; text-decoration:underline; }
+
+  /* BUTTONS */
+  .btn { display:block; width:100%; padding:14px 24px; border:none; border-radius:var(--radius); font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; letter-spacing:0.6px; text-transform:uppercase; cursor:pointer; transition:all 0.2s; }
+  .btn-primary { background:var(--edm-blue); color:#fff; box-shadow:0 4px 14px rgba(0,56,130,0.25); }
+  .btn-primary:hover:not(:disabled) { background:var(--edm-blue-dark); transform:translateY(-1px); box-shadow:0 6px 20px rgba(0,56,130,0.32); }
+  .btn-primary:disabled { opacity:0.55; cursor:not-allowed; transform:none; }
+  .btn-ghost { background:transparent; color:var(--edm-blue); border:1.5px solid var(--edm-gray-light); margin-top:10px; }
+  .btn-ghost:hover { border-color:var(--edm-blue); background:var(--edm-blue-light); }
+
+  /* SECTION HEAD */
+  .section-head { display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .section-num  { width:28px; height:28px; background:var(--edm-blue); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif; font-weight:700; font-size:13px; flex-shrink:0; }
+  .section-title{ font-family:'Montserrat',sans-serif; font-size:15px; font-weight:700; color:var(--edm-text); }
+  .section-pill { margin-left:auto; font-family:'Montserrat',sans-serif; font-size:10px; font-weight:700; letter-spacing:0.8px; text-transform:uppercase; padding:3px 10px; border-radius:20px; background:var(--edm-yellow-light); color:var(--edm-yellow-dark); border:1px solid var(--edm-yellow); }
+  .section-hint { font-size:12.5px; color:var(--edm-gray); margin-bottom:16px; padding-left:40px; line-height:1.5; }
+  .section-divider { height:1px; background:var(--edm-gray-light); margin:24px 0; }
+
+  /* CANDIDATE CARDS */
+  .candidates-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:8px; }
+  @media(max-width:480px){ .candidates-grid{ grid-template-columns:1fr; } }
+
+  .candidate-card { border:1.5px solid var(--edm-gray-light); border-radius:var(--radius); padding:16px; cursor:pointer; transition:all 0.22s; position:relative; background:var(--edm-white); }
+  .candidate-card:hover   { border-color:var(--edm-blue); background:var(--edm-blue-light); transform:translateY(-2px); box-shadow:var(--shadow); }
+  .candidate-card.selected{ border-color:var(--edm-blue); background:var(--edm-blue-light); box-shadow:0 0 0 3px rgba(0,56,130,0.12); }
+  .candidate-card.selected::after { content:'✓'; position:absolute; top:10px; right:10px; width:22px; height:22px; background:var(--edm-blue); color:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; }
+
+  .c-avatar { width:52px; height:52px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Montserrat',sans-serif; font-weight:800; font-size:17px; color:#fff; margin-bottom:10px; box-shadow:0 2px 8px rgba(0,0,0,0.15); border:2.5px solid rgba(255,255,255,0.7); }
+  .av-A,.av-1 { background:linear-gradient(135deg,#003882,#005cbf); }
+  .av-B,.av-2 { background:linear-gradient(135deg,#c98900,#f5a800); }
+  .av-C,.av-3 { background:linear-gradient(135deg,#155e3a,#16a34a); }
+  .av-D,.av-4 { background:linear-gradient(135deg,#7c2d12,#c2410c); }
+
+  .c-name { font-family:'Montserrat',sans-serif; font-size:13px; font-weight:700; color:var(--edm-text); line-height:1.3; margin-bottom:2px; }
+  .c-role { font-size:10px; font-weight:700; letter-spacing:0.5px; text-transform:uppercase; color:var(--edm-blue); margin-bottom:10px; }
+
+  .members-block  { border-top:1px dashed var(--edm-gray-light); padding-top:10px; }
+  .members-label  { font-size:9px; font-family:'Montserrat',sans-serif; font-weight:700; text-transform:uppercase; letter-spacing:1px; color:var(--edm-gray); margin-bottom:7px; }
+  .member-row     { display:flex; align-items:center; gap:7px; margin-bottom:5px; }
+  .member-dot     { width:22px; height:22px; border-radius:50%; background:var(--edm-blue-light); display:flex; align-items:center; justify-content:center; font-size:8px; font-family:'Montserrat',sans-serif; font-weight:700; color:var(--edm-blue); flex-shrink:0; }
+  .member-name-text{ font-size:11.5px; color:#374151; }
+
+  /* SUCCESS */
+  .success-wrap { text-align:center; padding:36px 20px; }
+  .success-icon { width:80px; height:80px; background:var(--edm-success); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:36px; margin:0 auto 20px; box-shadow:0 8px 28px rgba(22,163,74,0.28); animation:popIn 0.5s cubic-bezier(0.175,0.885,0.32,1.275); }
+  @keyframes popIn { from{transform:scale(0);opacity:0} to{transform:scale(1);opacity:1} }
+  .success-title { font-family:'Montserrat',sans-serif; font-size:22px; font-weight:800; color:var(--edm-text); margin-bottom:10px; }
+  .success-desc  { font-size:14px; color:var(--edm-gray); line-height:1.6; max-width:380px; margin:0 auto 24px; }
+
+  .vote-summary   { background:var(--edm-bg); border:1px solid var(--edm-gray-light); border-radius:var(--radius); overflow:hidden; text-align:left; margin-top:8px; }
+  .summary-head   { background:var(--edm-blue); padding:10px 16px; font-family:'Montserrat',sans-serif; font-size:11px; font-weight:700; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.85); }
+  .vote-row       { display:flex; justify-content:space-between; align-items:flex-start; padding:11px 16px; border-bottom:1px solid var(--edm-gray-light); font-size:13px; gap:12px; }
+  .vote-row:last-child { border-bottom:none; }
+  .vote-row-label { color:var(--edm-gray); flex-shrink:0; }
+  .vote-row-value { font-weight:600; color:var(--edm-text); text-align:right; }
+
+  /* FOOTER */
+  .site-footer { background:var(--edm-blue-dark); padding:24px 32px; text-align:center; }
+  .footer-logo-text { font-family:'Montserrat',sans-serif; font-weight:800; font-size:13px; color:#fff; letter-spacing:1px; }
+  .footer-line { width:40px; height:3px; background:var(--edm-yellow); margin:10px auto; border-radius:1px; }
+  .footer-sub  { font-size:11px; color:rgba(255,255,255,0.45); }
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <span>Sistema de Votação Interna · EDM</span>
+  <a href="https://www.edm.co.mz" target="_blank">edm.co.mz ↗</a>
+</div>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="logo-area">
+    <img class="edm-logo-img" src="edm-logo.png" alt="EDM Logo" />
+    <div class="logo-divider"></div>
+    <div class="logo-text">
+      <div class="logo-text-main">Comité Sindical</div>
+      <div class="logo-text-sub">Delegação de Chimoio</div>
+    </div>
+  </div>
+  <div class="header-badge">🗳️ Eleição 2025</div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">Electricidade de Moçambique · Chimoio</div>
+  <div class="hero-title">Eleição do Comité Sindical</div>
+  <div class="hero-sub">Vote de forma segura e confidencial · Um voto por funcionário</div>
+  <div class="hero-bar"></div>
+</div>
+
+<!-- STEPS -->
+<div class="steps-wrapper">
+  <div class="steps-bar">
+    <div class="step-item">
+      <div class="step-circle active" id="step1-circle">1</div>
+      <div class="step-label active" id="step1-label">Verificação</div>
+    </div>
+    <div class="step-line" id="line1"></div>
+    <div class="step-item">
+      <div class="step-circle" id="step2-circle">2</div>
+      <div class="step-label" id="step2-label">Código OTP</div>
+    </div>
+    <div class="step-line" id="line2"></div>
+    <div class="step-item">
+      <div class="step-circle" id="step3-circle">3</div>
+      <div class="step-label" id="step3-label">Votação</div>
+    </div>
+    <div class="step-line" id="line3"></div>
+    <div class="step-item">
+      <div class="step-circle" id="step4-circle">4</div>
+      <div class="step-label" id="step4-label">Confirmação</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+
+  <!-- PAGE 1: EMAIL -->
+  <div id="page-email" class="card">
+    <div class="card-header">
+      <div class="card-title">Verificação de Identidade</div>
+      <div class="card-desc">Introduza o seu email institucional da EDM para receber o código de acesso único.</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-info">
+        <span class="alert-icon">ℹ️</span>
+        <div>Apenas emails <strong>@edm.co.mz</strong> são aceites. Cada email só pode votar <strong>uma única vez</strong>.</div>
+      </div>
+      <div class="field-group">
+        <label class="field-label" for="email-input">Email Institucional</label>
+        <input class="field-input" type="email" id="email-input" placeholder="seunome@edm.co.mz" autocomplete="email"/>
+        <div class="field-hint">Ex: <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="a2c8cdc3cd8cd1cbced4c3e2c7c6cf8cc1cd8ccfd8">[email&#160;protected]</a></div>
+      </div>
+      <div id="email-error" class="alert alert-error hidden">
+        <span class="alert-icon">❌</span><span id="email-error-msg">Email inválido.</span>
+      </div>
+      <button class="btn btn-primary" onclick="sendOTP()">Enviar Código de Verificação →</button>
+    </div>
+  </div>
+
+  <!-- PAGE 2: OTP -->
+  <div id="page-otp" class="card hidden">
+    <div class="card-header">
+      <div class="card-title">Código de Verificação OTP</div>
+      <div class="card-desc" id="otp-desc">Introduza o código de 6 dígitos enviado para o seu email.</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-warning">
+        <span class="alert-icon">⏱️</span>
+        <div>O código é válido por <strong>10 minutos</strong>. Verifique também a pasta de spam.</div>
+      </div>
+      <div class="otp-container">
+        <input class="otp-digit" type="text" maxlength="1" id="otp0" oninput="otpMove(this,0)" onkeydown="otpBack(event,0)">
+        <input class="otp-digit" type="text" maxlength="1" id="otp1" oninput="otpMove(this,1)" onkeydown="otpBack(event,1)">
+        <input class="otp-digit" type="text" maxlength="1" id="otp2" oninput="otpMove(this,2)" onkeydown="otpBack(event,2)">
+        <input class="otp-digit" type="text" maxlength="1" id="otp3" oninput="otpMove(this,3)" onkeydown="otpBack(event,3)">
+        <input class="otp-digit" type="text" maxlength="1" id="otp4" oninput="otpMove(this,4)" onkeydown="otpBack(event,4)">
+        <input class="otp-digit" type="text" maxlength="1" id="otp5" oninput="otpMove(this,5)" onkeydown="otpBack(event,5)">
+      </div>
+      <div id="otp-error" class="alert alert-error hidden">
+        <span class="alert-icon">❌</span> Código inválido. Verifique e tente novamente.
+      </div>
+      <div class="otp-timer" id="otp-timer">
+        Reenviar código em <strong><span id="timer-count">60</span>s</strong>
+      </div>
+      <button class="btn btn-primary" onclick="verifyOTP()">Verificar Código →</button>
+      <button class="btn btn-ghost" onclick="goBack()">← Voltar</button>
+    </div>
+  </div>
+
+  <!-- PAGE 3: VOTE -->
+  <div id="page-vote" class="card hidden">
+    <div class="card-header">
+      <div class="card-title">Boletim de Voto</div>
+      <div class="card-desc">Seleccione um candidato para cada cargo. O voto é secreto e não pode ser alterado após submissão.</div>
+    </div>
+    <div class="card-body">
+      <div class="alert alert-warning">
+        <span class="alert-icon">⚠️</span>
+        <div>Deve seleccionar <strong>obrigatoriamente</strong> um candidato em cada cargo antes de submeter.</div>
+      </div>
+
+      <!-- CARGO 1 -->
+      <div class="section-head">
+        <div class="section-num">1</div>
+        <div class="section-title">Secretário do Comité Sindical</div>
+        <div class="section-pill">Cargo 1 de 2</div>
+      </div>
+      <div class="section-hint">Cada lista inclui o cabeça de lista + 4 membros. Seleccione apenas uma lista.</div>
+
+      <div class="candidates-grid" id="grid-secretario">
+        <div class="candidate-card" onclick="selectCandidate('secretario','A',this)">
+          <div class="c-avatar av-A">AM</div>
+          <div class="c-name">Abel Machava</div>
+          <div class="c-role">📋 Cabeça · Lista A</div>
+          <div class="members-block">
+            <div class="members-label">Membros da lista</div>
+            <div class="member-row"><div class="member-dot">FC</div><div class="member-name-text">Fátima Cossa</div></div>
+            <div class="member-row"><div class="member-dot">HN</div><div class="member-name-text">Hélder Nhantumbo</div></div>
+            <div class="member-row"><div class="member-dot">LZ</div><div class="member-name-text">Lurdes Zimba</div></div>
+            <div class="member-row"><div class="member-dot">CM</div><div class="member-name-text">Carlos Mondlane</div></div>
+          </div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('secretario','B',this)">
+          <div class="c-avatar av-B">RS</div>
+          <div class="c-name">Rosa Sitoe</div>
+          <div class="c-role">📋 Cabeça · Lista B</div>
+          <div class="members-block">
+            <div class="members-label">Membros da lista</div>
+            <div class="member-row"><div class="member-dot">JM</div><div class="member-name-text">José Muianga</div></div>
+            <div class="member-row"><div class="member-dot">BC</div><div class="member-name-text">Beatriz Cumbe</div></div>
+            <div class="member-row"><div class="member-dot">OM</div><div class="member-name-text">Osvaldo Mathe</div></div>
+            <div class="member-row"><div class="member-dot">AP</div><div class="member-name-text">Ana Paulino</div></div>
+          </div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('secretario','C',this)">
+          <div class="c-avatar av-C">MN</div>
+          <div class="c-name">Manuel Nkosi</div>
+          <div class="c-role">📋 Cabeça · Lista C</div>
+          <div class="members-block">
+            <div class="members-label">Membros da lista</div>
+            <div class="member-row"><div class="member-dot">GF</div><div class="member-name-text">Graça Fumo</div></div>
+            <div class="member-row"><div class="member-dot">PM</div><div class="member-name-text">Pedro Macuacua</div></div>
+            <div class="member-row"><div class="member-dot">IS</div><div class="member-name-text">Inês Samo</div></div>
+            <div class="member-row"><div class="member-dot">TN</div><div class="member-name-text">Tomás Novela</div></div>
+          </div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('secretario','D',this)">
+          <div class="c-avatar av-D">AC</div>
+          <div class="c-name">Alice Chirindza</div>
+          <div class="c-role">📋 Cabeça · Lista D</div>
+          <div class="members-block">
+            <div class="members-label">Membros da lista</div>
+            <div class="member-row"><div class="member-dot">RM</div><div class="member-name-text">Rui Munguambe</div></div>
+            <div class="member-row"><div class="member-dot">CE</div><div class="member-name-text">Carla Elias</div></div>
+            <div class="member-row"><div class="member-dot">SM</div><div class="member-name-text">Sérgio Mate</div></div>
+            <div class="member-row"><div class="member-dot">NM</div><div class="member-name-text">Nélia Machel</div></div>
+          </div>
+        </div>
+      </div>
+      <div id="error-secretario" class="alert alert-error hidden">
+        <span class="alert-icon">❌</span> Por favor seleccione uma lista para Secretário do Comité Sindical.
+      </div>
+
+      <div class="section-divider"></div>
+
+      <!-- CARGO 2 -->
+      <div class="section-head">
+        <div class="section-num">2</div>
+        <div class="section-title">Secretário Fiscal</div>
+        <div class="section-pill">Cargo 2 de 2</div>
+      </div>
+      <div class="section-hint">Seleccione um candidato ao cargo de Secretário Fiscal.</div>
+
+      <div class="candidates-grid" id="grid-fiscal">
+        <div class="candidate-card" onclick="selectCandidate('fiscal','1',this)">
+          <div class="c-avatar av-1">AF</div>
+          <div class="c-name">Anabela Fumo</div>
+          <div class="c-role">Candidata</div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('fiscal','2',this)">
+          <div class="c-avatar av-2">PM</div>
+          <div class="c-name">Paulo Macuacua</div>
+          <div class="c-role">Candidato</div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('fiscal','3',this)">
+          <div class="c-avatar av-3">GN</div>
+          <div class="c-name">Graça Nhabomba</div>
+          <div class="c-role">Candidata</div>
+        </div>
+        <div class="candidate-card" onclick="selectCandidate('fiscal','4',this)">
+          <div class="c-avatar av-4">DM</div>
+          <div class="c-name">Dinis Mabunda</div>
+          <div class="c-role">Candidato</div>
+        </div>
+      </div>
+      <div id="error-fiscal" class="alert alert-error hidden">
+        <span class="alert-icon">❌</span> Por favor seleccione um candidato para Secretário Fiscal.
+      </div>
+
+      <div class="section-divider"></div>
+      <button class="btn btn-primary" onclick="submitVote()">🗳️ Submeter Voto Definitivo</button>
+    </div>
+  </div>
+
+  <!-- PAGE 4: SUCCESS -->
+  <div id="page-success" class="card hidden">
+    <div class="card-body">
+      <div class="success-wrap">
+        <div class="success-icon">✓</div>
+        <div class="success-title">Voto Registado com Sucesso!</div>
+        <div class="success-desc">O seu voto foi registado. Obrigado pela sua participação na Eleição do Comité Sindical de Chimoio 2025.</div>
+        <div class="vote-summary">
+          <div class="summary-head">Resumo do Seu Voto</div>
+          <div class="vote-row"><span class="vote-row-label">Email</span><span class="vote-row-value" id="summary-email">—</span></div>
+          <div class="vote-row"><span class="vote-row-label">Secretário do Comité</span><span class="vote-row-value" id="summary-secretario">—</span></div>
+          <div class="vote-row"><span class="vote-row-label">Secretário Fiscal</span><span class="vote-row-value" id="summary-fiscal">—</span></div>
+          <div class="vote-row"><span class="vote-row-label">Data e Hora</span><span class="vote-row-value" id="summary-time">—</span></div>
+        </div>
+        <div class="alert alert-info" style="margin-top:20px;text-align:left;">
+          <span class="alert-icon">🔒</span>
+          <div>O seu voto é <strong>secreto e confidencial</strong>. Este resumo serve apenas para confirmação pessoal.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-logo-text">EDM — ELECTRICIDADE DE MOÇAMBIQUE</div>
+  <div class="footer-line"></div>
+  <div class="footer-sub">Sistema de Votação Sindical Seguro · Delegação de Chimoio · 2025</div>
+  <div class="footer-sub" style="margin-top:4px;">Cada email institucional vota uma única vez</div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  let userEmail='', generatedOTP='', timerInterval=null;
+  let votes={ secretario:null, fiscal:null };
+  const names={
+    secretario:{ A:'Lista A — Abel Machava', B:'Lista B — Rosa Sitoe', C:'Lista C — Manuel Nkosi', D:'Lista D — Alice Chirindza' },
+    fiscal:    { '1':'Anabela Fumo', '2':'Paulo Macuacua', '3':'Graça Nhabomba', '4':'Dinis Mabunda' }
+  };
+
+  function sendOTP(){
+    const val=document.getElementById('email-input').value.trim().toLowerCase();
+    const errD=document.getElementById('email-error'), errM=document.getElementById('email-error-msg');
+    if(!val.endsWith('@edm.co.mz')||!/^[^\s@]+@edm\.co\.mz$/.test(val)){
+      errM.textContent='Apenas emails @edm.co.mz são aceites nesta votação.';
+      errD.classList.remove('hidden'); return;
+    }
+    errD.classList.add('hidden');
+    userEmail=val;
+    generatedOTP=Math.floor(100000+Math.random()*900000).toString();
+    alert(`📧 MODO DEMONSTRAÇÃO\n\nCódigo OTP enviado para:\n${userEmail}\n\nCódigo: ${generatedOTP}\n\n⚠️ Em produção este código seria enviado por email.`);
+    document.getElementById('otp-desc').textContent=`Introduza o código de 6 dígitos enviado para ${userEmail}.`;
+    showPage('otp'); updateSteps(2); startTimer();
+    document.getElementById('otp0').focus();
+  }
+
+  function otpMove(input,i){
+    input.value=input.value.replace(/\D/g,'');
+    if(input.value&&i<5) document.getElementById('otp'+(i+1)).focus();
+    if(i===5&&input.value) setTimeout(verifyOTP,300);
+  }
+  function otpBack(e,i){
+    if(e.key==='Backspace'&&!document.getElementById('otp'+i).value&&i>0)
+      document.getElementById('otp'+(i-1)).focus();
+  }
+
+  function verifyOTP(){
+    const entered=[0,1,2,3,4,5].map(i=>document.getElementById('otp'+i).value).join('');
+    const errD=document.getElementById('otp-error');
+    if(entered.length<6||entered!==generatedOTP){
+      errD.classList.remove('hidden');
+      [0,1,2,3,4,5].forEach(i=>{ const el=document.getElementById('otp'+i); el.value=''; el.style.borderColor='var(--edm-error)'; });
+      document.getElementById('otp0').focus(); return;
+    }
+    errD.classList.add('hidden'); clearInterval(timerInterval);
+    showPage('vote'); updateSteps(3);
+  }
+
+  function startTimer(){
+    let s=60; clearInterval(timerInterval);
+    const timerDiv=document.getElementById('otp-timer');
+    timerInterval=setInterval(()=>{
+      s--;
+      const el=document.getElementById('timer-count');
+      if(el) el.textContent=s;
+      if(s<=0){ clearInterval(timerInterval); timerDiv.innerHTML='<span class="resend-link" onclick="resendOTP()">Clique aqui para reenviar o código</span>'; }
+    },1000);
+  }
+
+  function resendOTP(){
+    generatedOTP=Math.floor(100000+Math.random()*900000).toString();
+    alert(`📧 Novo OTP: ${generatedOTP}\n(Em produção enviado por email)`);
+    document.getElementById('otp-timer').innerHTML='Reenviar código em <strong><span id="timer-count">60</span>s</strong>';
+    [0,1,2,3,4,5].forEach(i=>{ document.getElementById('otp'+i).value=''; document.getElementById('otp'+i).style.borderColor=''; });
+    document.getElementById('otp0').focus(); startTimer();
+  }
+
+  function selectCandidate(cargo,val,card){
+    document.querySelectorAll('#grid-'+cargo+' .candidate-card').forEach(c=>c.classList.remove('selected'));
+    card.classList.add('selected'); votes[cargo]=val;
+    document.getElementById('error-'+cargo).classList.add('hidden');
+  }
+
+  function submitVote(){
+    let ok=true;
+    if(!votes.secretario){ document.getElementById('error-secretario').classList.remove('hidden'); ok=false; }
+    if(!votes.fiscal)    { document.getElementById('error-fiscal').classList.remove('hidden');     ok=false; }
+    if(!ok) return;
+    document.getElementById('summary-email').textContent      = userEmail;
+    document.getElementById('summary-secretario').textContent = names.secretario[votes.secretario];
+    document.getElementById('summary-fiscal').textContent     = names.fiscal[votes.fiscal];
+    document.getElementById('summary-time').textContent       = new Date().toLocaleString('pt-MZ');
+    showPage('success'); updateSteps(4);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  function showPage(name){
+    ['email','otp','vote','success'].forEach(p=>document.getElementById('page-'+p).classList.add('hidden'));
+    document.getElementById('page-'+name).classList.remove('hidden');
+  }
+
+  function goBack(){ showPage('email'); updateSteps(1); clearInterval(timerInterval); }
+
+  function updateSteps(active){
+    for(let i=1;i<=4;i++){
+      const c=document.getElementById('step'+i+'-circle');
+      const l=document.getElementById('step'+i+'-label');
+      c.classList.remove('active','done'); l.classList.remove('active');
+      if(i<active){ c.classList.add('done'); c.textContent='✓'; }
+      else if(i===active){ c.cl
